@@ -1,13 +1,14 @@
 import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
-from langchain_ollama import ChatOllama
+# from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
 
 def main() -> None:
-    print("Let's see summary made by Ollama gemma3:270m")
+    print("Let's see summary made by AI")
 
     information = """
 Maria Salomea Skłodowska Curie[a] (née Skłodowska; 7 November 1867 – 4 July 1934),[1] better known as Marie Curie,[b] was a Polish and naturalised-French physicist and chemist. She shared the 1903 Nobel Prize in Physics with her husband, Pierre Curie, "for their joint researches on the radioactivity phenomena discovered by Professor Henri Becquerel".[3] She won the 1911 Nobel Prize in Chemistry "[for] the discovery of the elements radium and polonium, by the isolation of radium and the study of the nature and compounds of this remarkable element".[4]
@@ -27,7 +28,8 @@ Curie was born in Warsaw, Russian Empire, where she studied at the clandestine F
         input_variables=["information"], template=summary_template
     )
 
-    llm = ChatOllama(temperature=0, model="gemma3:270m")
+    llm = ChatOpenAI(temperature=0, model="gpt-5")
+    # llm = ChatOllama(temperature=0, model="gemma3:270m")
     chain = summary_prompt_template | llm
 
     response = chain.invoke(input={"information": information})

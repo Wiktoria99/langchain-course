@@ -10,3 +10,10 @@ To format the code run
 ```
 black .
 ```
+
+https://platform.openai.com/analytics/overview
+
+Tracing in LangChain
+https://docs.langchain.com/langsmith/observability-quickstart
+
+https://eu.smith.langchain.com/
